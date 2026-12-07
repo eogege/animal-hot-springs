@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f4e4c8">
+  <title>汤屋物语 · 动物温泉</title>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/ui/app_icon_192.png">
+  <link rel="icon" type="image/webp" href="./assets/ui/tab_pools.webp">
+  <link rel="preload" href="./assets/stage_isometric_day.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./panels.css">
+</head>
+<body data-theme="day">
+  <main class="folio" aria-label="汤屋物语 · 动物温泉">
+    <div class="night-margins" aria-hidden="true"></div>
+    <div id="stage-loading" role="status">
+      <img class="loading-spring" src="./assets/ui/icon_steam.webp" width="46" height="46" alt="">
+      <span data-loading-message>猫掌柜正在暖汤…</span>
+      <button type="button" hidden>重新打开汤屋</button>
+    </div>
+    <div class="art"><canvas id="scene" aria-label="互动浮岛汤屋"></canvas></div>
+    <header class="mast">
+      <div class="mast-row">
+        <div class="resources" aria-label="汤屋资产">
+          <div id="currency" title="橡果"><i data-icon="acorn"></i><span class="sr">橡果</span><b id="acorns">60</b></div>
+          <div title="金橡果"><i data-icon="gold"></i><span class="sr">金橡果</span><b id="gold">2</b></div>
+          <div title="声誉星级"><i data-icon="star"></i><span class="sr">声誉星级</span><b id="rep">0</b></div>
+        </div>
+        <div class="switches">
+          <button id="theme" aria-label="切换氛围"><i data-theme-icon data-icon="sun"></i><span data-theme-label>暖日雪樱</span></button>
+          <button id="audio" aria-label="声音与混音"><i data-icon="audio"></i></button>
+        </div>
+      </div>
+      <div class="nameplate">
+        <div><div class="edition"><span></span> ANIMAL HOT SPRINGS</div>
+        <h1><img class="title-art" src="./assets/ui/logo_title.webp" alt="汤屋物语"></h1></div>
+        <div class="open-sign"><i></i>营业中</div>
+      </div>
+    </header>
+    <section class="console" aria-label="汤屋经营">
+      <div class="host-note"><img src="./assets/animals/ginger_cat.webp" alt=""><span id="note" role="status">摇摇铃，迎接山间来客。</span></div>
+      <div class="bell-row"><button id="bell" class="bell" aria-label="摇铃揽客"><i data-icon="bell" aria-hidden="true"></i><img class="bell-art" src="./assets/ui/text_bell_cta.webp" alt=""></button></div>
+      <nav class="menu" aria-label="经营手账">
+        <button data-tab="0"><i data-icon="tub"></i><span>汤池浴料</span></button>
+        <button data-tab="1"><i data-icon="staff"></i><span>员工装饰</span></button>
+        <button data-tab="2"><i data-icon="album"></i><span>萌宠图鉴</span></button>
+        <button data-tab="3"><i data-icon="journal"></i><span>汤屋手账</span></button>
+      </nav>
+    </section>
+    <dialog id="drawer" aria-labelledby="panel-title">
+      <header><div><small id="panel-en"></small><h2 id="panel-title"></h2></div><button id="close" aria-label="关闭"><i data-icon="close"></i></button></header>
+      <div id="panel"></div><div id="feedback" role="status"></div>
+    </dialog>
+    <dialog id="postcard" aria-labelledby="postcard-name"><div id="postcard-content"></div><button type="button" class="postcard-dismiss" aria-label="收起明信片，返回图鉴"><i data-icon="back"></i></button></dialog>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
